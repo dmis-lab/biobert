@@ -60,6 +60,11 @@ def detokenize(pred_token_test_path, pred_label_test_path):
                 buf = []
             continue
         elif t[:2] == '##': # if it is a piece of a word (broken by Word Piece tokenizer)
+            if len(buf) == 0: # a piece at the start of a sentence (e.g. the word was split across a truncated/chunked sequence); there is no previous word to append to, so start a new word with this piece
+                bert_pred['toks'].append(t[2:])
+                bert_pred['labels'].append(l)
+                buf.append(t[2:])
+                continue
             bert_pred['toks'][-1] += t[2:] # append pieces to make a full-word
             buf[-1]+=t[2:]
         else:
