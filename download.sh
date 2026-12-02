@@ -15,6 +15,10 @@ DOWNLOAD_PATH_TAR="$DOWNLOAD_PATH.tar.gz"
 
 # Download datasets
 wget http://nlp.dmis.korea.edu/projects/biobert-2020-checkpoints/datasets.tar.gz -O "$DOWNLOAD_PATH_TAR"
+if ! gzip -t "$DOWNLOAD_PATH_TAR" 2>/dev/null; then
+    echo "Error: downloaded file is not a valid gzip archive (the server may have returned an error page)." >&2
+    exit 1
+fi
 tar -xvzf "$DOWNLOAD_PATH_TAR"
 rm "$DOWNLOAD_PATH_TAR"
 
