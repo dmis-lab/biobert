@@ -194,3 +194,7 @@ Please see the LICENSE file for details. Downloading data indicates your accepta
 ## Contact Information
 For help or issues using BioBERT, please submit a GitHub issue. Please contact Jinhyuk Lee
 (`lee.jnhk (at) gmail.com`), or Wonjin Yoon (`wonjin.info (at) gmail.com`) for communication related to BioBERT.
+
+## Related MCP server
+
+- [NCBI ClinVar Genetics MCP](https://mcpstamp.com/free-servers/ncbi-clinvar-genetics-mcp/) looks up human genetic variant classifications and clinical significance assertions with zero API keys.
